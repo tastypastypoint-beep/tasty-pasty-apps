@@ -1,29 +1,1216 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="bn">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tasty &amp; Pasty Point - POS</title>
-    <meta name="description" content="Tasty & Pasty Point (SR Office Puthia, Rajshahi) এর জন্য সম্পূর্ণ বাংলা POS, ইনভেন্টরি, বাকি হিসাব, QR পেমেন্ট এবং বিক্রির রিপোর্ট ম্যানেজমেন্ট অ্যাপ।" />
-    <meta property="og:title" content="Tasty &amp; Pasty Point - POS" />
-    <meta property="og:description" content="Tasty & Pasty Point (SR Office Puthia, Rajshahi) এর জন্য সম্পূর্ণ বাংলা POS, ইনভেন্টরি, বাকি হিসাব, QR পেমেন্ট এবং বিক্রির রিপোর্ট ম্যানেজমেন্ট অ্যাপ।" />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#d81b60" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="Tasty POS" />
-    <link rel="manifest" href="./manifest-pos.webmanifest" />
-    <link rel="apple-touch-icon" href="./icons/pos-apple-180.png" />
-    <link rel="icon" type="image/png" href="./icons/pos-192.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tasty &amp; Pasty Point - কিচেন অ্যাপ (KDS)</title>
+  <meta name="theme-color" content="#059669" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Kitchen KDS" />
+  <link rel="manifest" href="./manifest-kitchen.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/kitchen-apple-180.png" />
+  <link rel="icon" type="image/png" href="./icons/kitchen-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #d81b60;
+      --primary-dark: #ad1457;
+      --bg: #fdf2f8;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --success: #059669;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --border: #e5e7eb;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Hind Siliguri", Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top right, rgba(244, 114, 182, 0.16), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(251, 191, 36, 0.14), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      padding-bottom: 36px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .shop-info {
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+
+    .shop-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .shop-meta {
+      font-size: 0.76rem;
+      opacity: 0.95;
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.69rem;
+      margin-top: 5px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex: 0 0 auto;
+    }
+
+    @media (min-width: 768px) {
+      header {
+        padding: 16px 20px;
+      }
+      .shop-title {
+        font-size: 1.4rem;
+      }
+      .shop-meta {
+        font-size: 0.85rem;
+      }
+      .toolbar {
+        gap: 8px;
+      }
+    }
+
+    .btn {
+      position: relative;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 210, 225, 0.45);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+      line-height: 1.15;
+      color: #ffffff;
+      background: linear-gradient(180deg, #6e1532 0%, #3a0718 52%, #1d020b 100%);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.45),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.65),
+        0 3px 8px rgba(0, 0, 0, 0.35);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      top: 1px;
+      left: 6%;
+      right: 6%;
+      height: 44%;
+      border-radius: 7px 7px 14px 14px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.04) 100%);
+      pointer-events: none;
+    }
+
+    @media (min-width: 768px) {
+      .btn {
+        padding: 9px 13px;
+        font-size: 0.84rem;
+        gap: 6px;
+        border-radius: 11px;
+      }
+    }
+
+    .btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn:active {
+      transform: scale(0.97) translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-sound-on {
+      border-color: rgba(167, 243, 208, 0.55);
+      background: linear-gradient(180deg, #047857 0%, #065f46 52%, #022c22 100%);
+      color: #ecfdf5;
+    }
+
+    .btn-sound-off {
+      background: linear-gradient(180deg, #4b5563 0%, #374151 52%, #1f2937 100%);
+      color: #f3f4f6;
+    }
+
+    .btn-amber {
+      color: #fff3c4;
+      border-color: rgba(253, 224, 71, 0.55);
+      background: linear-gradient(180deg, #742712 0%, #3e1107 52%, #1e0602 100%);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 16px auto;
+      padding: 0 14px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      cursor: pointer;
+      border-radius: 12px;
+      border: 1px solid #f9a8d4;
+      background: #ffffff;
+      color: #831843;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background: #fdf2f8;
+    }
+
+    .tab-btn.active {
+      border-color: var(--primary-dark);
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(216, 27, 96, 0.22);
+    }
+
+    .empty-box {
+      border-radius: 16px;
+      border: 1.5px dashed #f9a8d4;
+      background: rgba(255, 255, 255, 0.84);
+      padding: 56px 16px;
+      text-align: center;
+    }
+
+    .empty-icon {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .empty-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #831843;
+    }
+
+    .empty-desc {
+      margin-top: 4px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .orders-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .orders-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .orders-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .kot-card {
+      border-radius: 16px;
+      border: 2px solid #f472b6;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .kot-card.status-pending {
+      border-color: #f472b6;
+      background: linear-gradient(180deg, #fff1f7 0%, #ffffff 100%);
+      box-shadow: 0 6px 18px rgba(216, 27, 96, 0.12);
+    }
+
+    .kot-card.status-preparing {
+      border-color: #fbbf24;
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.12);
+    }
+
+    .kot-card.status-ready {
+      border-color: #34d399;
+      background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%);
+      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.12);
+    }
+
+    .kot-card.status-served {
+      border-color: #cbd5e1;
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+      opacity: 0.85;
+    }
+
+    .kot-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .kot-invoice-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .kot-invoice {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #831843;
+    }
+
+    .kot-qty-pill {
+      background: #fce7f3;
+      color: var(--primary-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .kot-customer {
+      margin-top: 2px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #4b5563;
+    }
+
+    .kot-status-col {
+      text-align: right;
+    }
+
+    .status-badge {
+      display: inline-block;
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .status-badge.pending {
+      background: #fce7f3;
+      color: #9d174d;
+      border: 1px solid #f9a8d4;
+    }
+
+    .status-badge.preparing {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
+    .status-badge.ready {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #6ee7b7;
+    }
+
+    .status-badge.served {
+      background: #e2e8f0;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    .kot-time {
+      margin-top: 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .kot-note {
+      margin-bottom: 10px;
+      border-radius: 10px;
+      border: 1px solid #fcd34d;
+      background: #fffbeb;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #78350f;
+    }
+
+    .kot-items {
+      list-style: none;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kot-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      background: rgba(255, 255, 255, 0.85);
+      padding: 6px 10px;
+      font-size: 0.9rem;
+    }
+
+    .kot-item-name {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .kot-item-qty {
+      border-radius: 6px;
+      background: #fdf2f8;
+      padding: 2px 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .kot-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .btn-undo {
+      cursor: pointer;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .btn-undo:hover {
+      background: #f9fafb;
+    }
+
+    .btn-step {
+      flex: 1;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .btn-step:active {
+      transform: scale(0.99);
+    }
+
+    .btn-step.to-preparing {
+      background: linear-gradient(180deg, #f59e0b, #d97706);
+      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.28);
+    }
+
+    .btn-step.to-ready {
+      background: linear-gradient(180deg, #10b981, #059669);
+      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.28);
+    }
+
+    .btn-step.to-served {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      box-shadow: 0 3px 10px rgba(216, 27, 96, 0.28);
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .confirm-card {
+      background: #ffffff;
+      border: 1px solid #fbcfe8;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 360px;
+      padding: 16px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+    }
+
+    .confirm-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #831843;
+      margin-bottom: 6px;
+    }
+
+    .confirm-msg {
+      font-size: 0.86rem;
+      color: #4b5563;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    .confirm-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn-modal-cancel {
+      cursor: pointer;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      color: #1f2937;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .btn-modal-danger {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #ef4444, #b91c1c);
+      color: #ffffff;
+      padding: 7px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .toast-stack {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 320px;
+    }
+
+    .toast-item {
+      cursor: pointer;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast-item.info {
+      background: #831843;
+      border: 1px solid #fbcfe8;
+    }
+
+    .toast-item.success {
+      background: #059669;
+      border: 1px solid #a7f3d0;
+    }
+
+    .toast-item.error {
+      background: #dc2626;
+      border: 1px solid #fecaca;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="shop-info">
+        <div class="shop-title">Tasty &amp; Pasty Point — কিচেন</div>
+        <div class="shop-meta">লাইভ কিচেন অর্ডার ডিসপ্লে (KOT)</div>
+        <div id="syncStatus" class="sync-badge">💾 লোকাল রেডি</div>
+      </div>
+      <div class="toolbar">
+        <button type="button" id="pwaInstallBtn" class="btn" style="display:none; border-color:rgba(125,211,252,0.7); background:linear-gradient(180deg,#0284c7 0%,#0369a1 52%,#0c4a6e 100%);" onclick="triggerPwaInstall()">
+          📲 কিচেন ইনস্টল
+        </button>
+        <button type="button" id="soundToggleBtn" class="btn btn-sound-on" onclick="toggleSound()">
+          🔊 ভয়েস চালু
+        </button>
+        <button type="button" class="btn" onclick="testVoiceAlarm()">
+          🗣️ টেস্ট
+        </button>
+        <button type="button" class="btn" onclick="manualRefresh()">
+          🔄 রিফ্রেশ
+        </button>
+        <button type="button" id="clearServedBtn" class="btn btn-amber" onclick="askClearServed()">
+          🧹 সম্পন্ন মুছুন (<span id="servedCountBadge">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="filterTabs" class="filter-tabs"></div>
+    <div id="ordersContainer"></div>
+  </main>
+
+  <div id="confirmModal" class="modal-backdrop">
+    <div class="confirm-card">
+      <div class="confirm-title">সম্পন্ন অর্ডার মুছুন</div>
+      <div class="confirm-msg">
+        ডেলিভারি সম্পন্ন হওয়া সব অর্ডার কিচেন স্ক্রিন থেকে সরিয়ে দেবেন?
+      </div>
+      <div class="confirm-actions">
+        <button type="button" class="btn-modal-cancel" onclick="closeConfirmModal()">না, বাতিল</button>
+        <button type="button" class="btn-modal-danger" onclick="confirmClearServed()">হ্যাঁ, সরান</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastStack" class="toast-stack"></div>
+
+  <script>
+    const FIREBASE_DB_URL = "https://tasty-pasty-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const ROOT_PATH = "tastyPastyPoint";
+    const STORAGE_KEY_KITCHEN = "pos_kitchen_orders";
+    const STORAGE_KEY_SOUND = "pos_kitchen_sound";
+
+    let kitchenOrders = loadLocalOrders();
+    let activeTab = "active";
+    let soundEnabled = localStorage.getItem(STORAGE_KEY_SOUND) !== "0";
+    let hasHydrated = false;
+    const VOICE_ALARM_TEXT = "একটি নতুন অর্ডার এসেছে প্রস্তুতি নিন";
+    let seenPendingInvoices = new Set(
+      kitchenOrders
+        .filter((o) => o && o.status === "pending")
+        .map((o) => Number(o.invoice))
+    );
+    let cachedVoices = [];
+    let speechTimer = null;
+
+    function safeJsonParse(raw, fallback) {
+      try {
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function normalizeKitchenOrder(raw) {
+      const item = raw || {};
+      const createdAt = item.createdAt || new Date().toISOString();
+      const validStatuses = ["pending", "preparing", "ready", "served"];
+      const status = validStatuses.includes(item.status) ? item.status : "pending";
+      return {
+        invoice: Number(item.invoice) || 1001,
+        date: item.date || new Date(createdAt).toLocaleString("bn-BD"),
+        createdAt: createdAt,
+        updatedAt: item.updatedAt || createdAt,
+        completedAt: item.completedAt || "",
+        customer: String(item.customer || "নগদ কাস্টমার"),
+        deliveryType: item.deliveryType === "Due Delivery" ? "Due Delivery" : "Cash Delivery",
+        note: typeof item.note === "string" ? item.note.trim() : "",
+        status: status,
+        items: Array.isArray(item.items) ? item.items : []
+      };
+    }
+
+    function loadLocalOrders() {
+      const raw = safeJsonParse(localStorage.getItem(STORAGE_KEY_KITCHEN), []);
+      return Array.isArray(raw) ? raw.filter(Boolean).map(normalizeKitchenOrder) : [];
+    }
+
+    function saveLocalOrders(list) {
+      localStorage.setItem(STORAGE_KEY_KITCHEN, JSON.stringify(list));
+    }
+
+    function setSyncBadge(text) {
+      const badge = document.getElementById("syncStatus");
+      if (badge) badge.textContent = text;
+    }
+
+    function showToast(text, variant = "info") {
+      const stack = document.getElementById("toastStack");
+      if (!stack) return;
+      const el = document.createElement("div");
+      el.className = "toast-item " + variant;
+      el.textContent = text;
+      el.onclick = () => el.remove();
+      stack.appendChild(el);
+      setTimeout(() => {
+        if (el.parentNode) el.remove();
+      }, 3200);
+    }
+
+    function refreshVoices() {
+      if (!("speechSynthesis" in window)) return [];
+      try {
+        cachedVoices = window.speechSynthesis.getVoices() || [];
+      } catch (e) {
+        cachedVoices = [];
+      }
+      return cachedVoices;
+    }
+
+    if ("speechSynthesis" in window) {
+      refreshVoices();
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
+
+    function pickBengaliVoice() {
+      const voices = cachedVoices.length > 0 ? cachedVoices : refreshVoices();
+      if (!voices.length) return null;
+      return (
+        voices.find((v) => String(v.lang || "").toLowerCase() === "bn-bd") ||
+        voices.find((v) => String(v.lang || "").toLowerCase() === "bn-in") ||
+        voices.find((v) => String(v.lang || "").toLowerCase().startsWith("bn")) ||
+        voices.find((v) => /bangla|bengali/i.test(String(v.name || ""))) ||
+        null
+      );
+    }
+
+    function speakKitchenAlarm(showFeedbackIfUnsupported) {
+      if (window.AndroidBridge && typeof window.AndroidBridge.speakBn === "function") {
+        try {
+          window.AndroidBridge.speakBn(VOICE_ALARM_TEXT);
+          return true;
+        } catch (err) {
+          // Fallback to Web Speech API
+        }
+      }
+      if (!("speechSynthesis" in window) || typeof window.SpeechSynthesisUtterance === "undefined") {
+        if (showFeedbackIfUnsupported) {
+          showToast("এই ব্রাউজারে ভয়েস এলার্ম সাপোর্ট করে না।", "error");
+        }
+        return false;
+      }
+      try {
+        const synth = window.speechSynthesis;
+        if (speechTimer) {
+          clearTimeout(speechTimer);
+          speechTimer = null;
+        }
+        if (synth.paused) {
+          synth.resume();
+        }
+        synth.cancel();
+
+        speechTimer = setTimeout(() => {
+          try {
+            const utterance = new window.SpeechSynthesisUtterance(VOICE_ALARM_TEXT);
+            const bnVoice = pickBengaliVoice();
+            if (bnVoice) {
+              utterance.voice = bnVoice;
+              utterance.lang = bnVoice.lang || "bn-BD";
+            } else {
+              utterance.lang = "bn-BD";
+            }
+            utterance.rate = 0.95;
+            utterance.pitch = 1.0;
+            utterance.volume = 1.0;
+            utterance.onerror = () => {
+              if (showFeedbackIfUnsupported) {
+                showToast("ভয়েস চালু করতে ব্রাউজারের সাউন্ড অনুমতি দিন।", "info");
+              }
+            };
+            synth.speak(utterance);
+          } catch (innerErr) {
+            // Ignore autoplay restriction errors
+          }
+        }, 60);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function dbRead(subPath) {
+      if (!FIREBASE_DB_URL) return null;
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/${ROOT_PATH}/${subPath}.json`, {
+          cache: "no-store"
+        });
+        if (!res.ok) return null;
+        return await res.json();
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function dbWrite(subPath, payload) {
+      if (!FIREBASE_DB_URL) return false;
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/${ROOT_PATH}/${subPath}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        return res.ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function mergeKitchenOrders(localList, remoteRaw) {
+      const remoteArr = Array.isArray(remoteRaw)
+        ? remoteRaw.filter(Boolean).map(normalizeKitchenOrder)
+        : [];
+      const merged = new Map();
+      remoteArr.forEach((ord) => merged.set(ord.invoice, ord));
+      localList.forEach((local) => {
+        const existing = merged.get(local.invoice);
+        if (!existing) {
+          merged.set(local.invoice, local);
+        } else {
+          const localTime = Date.parse(local.updatedAt || local.createdAt) || 0;
+          const remoteTime = Date.parse(existing.updatedAt || existing.createdAt) || 0;
+          merged.set(local.invoice, localTime >= remoteTime ? local : existing);
+        }
+      });
+      return Array.from(merged.values()).sort((a, b) => a.invoice - b.invoice);
+    }
+
+    function applyOrdersFromSync(rawList, announceNew) {
+      const normalized = Array.isArray(rawList)
+        ? rawList.filter(Boolean).map(normalizeKitchenOrder)
+        : [];
+
+      if (announceNew && hasHydrated) {
+        const newlyArrived = normalized.filter(
+          (o) => o.status === "pending" && !seenPendingInvoices.has(o.invoice)
+        );
+        if (newlyArrived.length > 0) {
+          if (soundEnabled) speakKitchenAlarm(false);
+          const latest = newlyArrived[newlyArrived.length - 1];
+          showToast(`নতুন কিচেন অর্ডার #${latest.invoice} এসেছে!`, "info");
+        }
+      }
+
+      seenPendingInvoices = new Set(
+        normalized.filter((o) => o.status === "pending").map((o) => o.invoice)
+      );
+      hasHydrated = true;
+      kitchenOrders = normalized;
+      saveLocalOrders(kitchenOrders);
+      renderAll();
+    }
+
+    async function syncFromCloud(showToastOnFail) {
+      const remote = await dbRead("kitchenOrders");
+      if (remote !== null) {
+        applyOrdersFromSync(remote, true);
+        setSyncBadge("🔥 Firebase Live");
+      } else {
+        hasHydrated = true;
+        if (!navigator.onLine) {
+          setSyncBadge("💾 লোকাল (অফলাইন)");
+        }
+        if (showToastOnFail) {
+          showToast("সার্ভার থেকে আপডেট পাওয়া যায়নি, লোকাল ডেটা দেখানো হচ্ছে।", "info");
+        }
+      }
+    }
+
+    window.manualRefresh = async function () {
+      await syncFromCloud(true);
+      showToast("কিচেন অর্ডার আপডেট করা হয়েছে।", "info");
+    };
+
+    window.toggleSound = function () {
+      soundEnabled = !soundEnabled;
+      localStorage.setItem(STORAGE_KEY_SOUND, soundEnabled ? "1" : "0");
+      renderSoundButton();
+      if (soundEnabled) {
+        speakKitchenAlarm(true);
+        showToast("ভয়েস এলার্ম চালু হয়েছে।", "success");
+      } else {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+        showToast("ভয়েস এলার্ম বন্ধ করা হয়েছে।", "info");
+      }
+    };
+
+    window.testVoiceAlarm = function () {
+      speakKitchenAlarm(true);
+      showToast(VOICE_ALARM_TEXT, "info");
+    };
+
+    function renderSoundButton() {
+      const btn = document.getElementById("soundToggleBtn");
+      if (!btn) return;
+      btn.textContent = soundEnabled ? "🔊 ভয়েস চালু" : "🔇 ভয়েস বন্ধ";
+      btn.className = soundEnabled ? "btn btn-sound-on" : "btn btn-sound-off";
+    }
+
+    window.setActiveTab = function (tab) {
+      activeTab = tab;
+      renderAll();
+    };
+
+    window.updateOrderStatus = async function (invoice, nextStatus) {
+      const nowIso = new Date().toISOString();
+      kitchenOrders = kitchenOrders.map((o) =>
+        o.invoice === invoice
+          ? {
+              ...o,
+              status: nextStatus,
+              updatedAt: nowIso,
+              completedAt: nextStatus === "served" ? nowIso : o.completedAt
+            }
+          : o
+      );
+      saveLocalOrders(kitchenOrders);
+      renderAll();
+
+      const remote = await dbRead("kitchenOrders");
+      const base = remote !== null ? mergeKitchenOrders(kitchenOrders, remote) : kitchenOrders;
+      const updated = base.map((o) =>
+        o.invoice === invoice
+          ? {
+              ...o,
+              status: nextStatus,
+              updatedAt: nowIso,
+              completedAt: nextStatus === "served" ? nowIso : o.completedAt
+            }
+          : o
+      );
+      const ok = await dbWrite("kitchenOrders", updated);
+      kitchenOrders = updated;
+      saveLocalOrders(kitchenOrders);
+      if (ok) setSyncBadge("🔥 Firebase Live");
+      renderAll();
+    };
+
+    window.askClearServed = function () {
+      const servedCount = kitchenOrders.filter((o) => o.status === "served").length;
+      if (servedCount === 0) return;
+      document.getElementById("confirmModal").classList.add("open");
+    };
+
+    window.closeConfirmModal = function () {
+      document.getElementById("confirmModal").classList.remove("open");
+    };
+
+    window.confirmClearServed = async function () {
+      closeConfirmModal();
+      kitchenOrders = kitchenOrders.filter((o) => o.status !== "served");
+      saveLocalOrders(kitchenOrders);
+      renderAll();
+
+      const remote = await dbRead("kitchenOrders");
+      const base = remote !== null ? mergeKitchenOrders(kitchenOrders, remote) : kitchenOrders;
+      const filtered = base.filter((o) => o.status !== "served");
+      const ok = await dbWrite("kitchenOrders", filtered);
+      kitchenOrders = filtered;
+      saveLocalOrders(kitchenOrders);
+      if (ok) setSyncBadge("🔥 Firebase Live");
+      renderAll();
+      showToast("সম্পন্ন অর্ডার তালিকা পরিষ্কার করা হয়েছে।", "success");
+    };
+
+    function formatElapsed(isoDate) {
+      const createdMs = Date.parse(isoDate);
+      if (Number.isNaN(createdMs)) return "এখনই";
+      const diffMin = Math.max(0, Math.floor((Date.now() - createdMs) / 60000));
+      if (diffMin === 0) return "এখনই";
+      if (diffMin < 60) return `${diffMin} মি. আগে`;
+      const hrs = Math.floor(diffMin / 60);
+      const mins = diffMin % 60;
+      return mins > 0 ? `${hrs} ঘ. ${mins} মি. আগে` : `${hrs} ঘ. আগে`;
+    }
+
+    const STATUS_META = {
+      pending: {
+        label: "⏳ নতুন অর্ডার",
+        nextStatus: "preparing",
+        nextLabel: "🔥 তৈরি শুরু করুন",
+        nextBtnClass: "to-preparing",
+        prevStatus: ""
+      },
+      preparing: {
+        label: "🔥 তৈরি হচ্ছে",
+        nextStatus: "ready",
+        nextLabel: "✅ রেডি হয়েছে",
+        nextBtnClass: "to-ready",
+        prevStatus: "pending"
+      },
+      ready: {
+        label: "✅ রেডি (সার্ভের জন্য)",
+        nextStatus: "served",
+        nextLabel: "🍽️ ডেলিভারি সম্পন্ন",
+        nextBtnClass: "to-served",
+        prevStatus: "preparing"
+      },
+      served: {
+        label: "🍽️ সম্পন্ন হয়েছে",
+        nextStatus: "",
+        nextLabel: "",
+        nextBtnClass: "",
+        prevStatus: "ready"
+      }
+    };
+
+    function renderAll() {
+      renderSoundButton();
+
+      const counts = {
+        pending: kitchenOrders.filter((o) => o.status === "pending").length,
+        preparing: kitchenOrders.filter((o) => o.status === "preparing").length,
+        ready: kitchenOrders.filter((o) => o.status === "ready").length,
+        served: kitchenOrders.filter((o) => o.status === "served").length
+      };
+      counts.active = counts.pending + counts.preparing + counts.ready;
+
+      const servedBadge = document.getElementById("servedCountBadge");
+      const clearBtn = document.getElementById("clearServedBtn");
+      if (servedBadge) servedBadge.textContent = String(counts.served);
+      if (clearBtn) clearBtn.disabled = counts.served === 0;
+
+      const tabs = [
+        { key: "active", label: "সক্রিয় অর্ডার", count: counts.active },
+        { key: "pending", label: "⏳ নতুন", count: counts.pending },
+        { key: "preparing", label: "🔥 তৈরি হচ্ছে", count: counts.preparing },
+        { key: "ready", label: "✅ রেডি", count: counts.ready },
+        { key: "served", label: "🍽️ সম্পন্ন", count: counts.served }
+      ];
+
+      document.getElementById("filterTabs").innerHTML = tabs
+        .map(
+          (t) =>
+            `<button type="button" class="tab-btn ${activeTab === t.key ? "active" : ""}" onclick="setActiveTab('${t.key}')">${t.label} (${t.count})</button>`
+        )
+        .join("");
+
+      let list =
+        activeTab === "active"
+          ? kitchenOrders.filter((o) => o.status !== "served")
+          : kitchenOrders.filter((o) => o.status === activeTab);
+
+      list =
+        activeTab === "served"
+          ? list.slice().sort((a, b) => b.invoice - a.invoice)
+          : list.slice().sort((a, b) => a.invoice - b.invoice);
+
+      const container = document.getElementById("ordersContainer");
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="empty-box">
+            <div class="empty-icon">🍳</div>
+            <div class="empty-title">এই মুহূর্তে কোনো অর্ডার নেই</div>
+            <div class="empty-desc">POS থেকে নতুন অর্ডার কনফার্ম করলেই সাথে সাথে এখানে চলে আসবে।</div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `<div class="orders-grid">${list
+        .map((order) => {
+          const meta = STATUS_META[order.status] || STATUS_META.pending;
+          const totalQty = order.items.reduce((sum, it) => sum + (Number(it.qty) || 0), 0);
+          const noteHtml = order.note
+            ? `<div class="kot-note">📝 নোট: ${escapeHtml(order.note)}</div>`
+            : "";
+
+          const itemsHtml = order.items
+            .map(
+              (item) => `
+              <li class="kot-item">
+                <span class="kot-item-name">${escapeHtml(item.name)}</span>
+                <span class="kot-item-qty">× ${Number(item.qty) || 0}</span>
+              </li>`
+            )
+            .join("");
+
+          const undoHtml = meta.prevStatus
+            ? `<button type="button" class="btn-undo" title="আগের ধাপে ফিরুন" onclick="updateOrderStatus(${order.invoice}, '${meta.prevStatus}')">↩️</button>`
+            : "";
+
+          const nextHtml = meta.nextStatus
+            ? `<button type="button" class="btn-step ${meta.nextBtnClass}" onclick="updateOrderStatus(${order.invoice}, '${meta.nextStatus}')">${meta.nextLabel}</button>`
+            : "";
+
+          return `
+            <article class="kot-card status-${order.status}">
+              <div>
+                <div class="kot-head">
+                  <div>
+                    <div class="kot-invoice-row">
+                      <span class="kot-invoice">মেমো #${order.invoice}</span>
+                      <span class="kot-qty-pill">${totalQty} পিস</span>
+                    </div>
+                    <div class="kot-customer">${escapeHtml(order.customer)} • ${escapeHtml(order.deliveryType)}</div>
+                  </div>
+                  <div class="kot-status-col">
+                    <span class="status-badge ${order.status}">${meta.label}</span>
+                    <div class="kot-time">⏱️ ${formatElapsed(order.createdAt)}</div>
+                  </div>
+                </div>
+                ${noteHtml}
+                <ul class="kot-items">${itemsHtml}</ul>
+              </div>
+              <div class="kot-actions">${undoHtml}${nextHtml}</div>
+            </article>
+          `;
+        })
+        .join("")}</div>`;
+    }
+
+    renderAll();
+    syncFromCloud(false);
+
+    setInterval(() => {
+      if (navigator.onLine) {
+        syncFromCloud(false);
+      }
+    }, 2500);
+
+    setInterval(() => {
+      renderAll();
+    }, 30000);
+
+    window.addEventListener("focus", () => {
+      if (navigator.onLine) syncFromCloud(false);
+    });
+    window.addEventListener("online", () => syncFromCloud(false));
+    window.addEventListener("offline", () => setSyncBadge("💾 লোকাল (অফলাইন)"));
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_KEY_KITCHEN && e.newValue) {
+        const parsed = safeJsonParse(e.newValue, []);
+        applyOrdersFromSync(parsed, true);
+      }
+    });
+    let deferredPwaPrompt = null;
+    const isStandaloneApp =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true;
+    const isIosDevice = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+
+    function updateInstallBtn() {
+      const btn = document.getElementById("pwaInstallBtn");
+      if (!btn) return;
+      if (isStandaloneApp) {
+        btn.style.display = "none";
+        return;
+      }
+      if (deferredPwaPrompt || isIosDevice) {
+        btn.style.display = "inline-flex";
+      }
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPwaPrompt = e;
+      updateInstallBtn();
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredPwaPrompt = null;
+      const btn = document.getElementById("pwaInstallBtn");
+      if (btn) btn.style.display = "none";
+      showToast("Tasty Kitchen অ্যাপ সফলভাবে ইনস্টল হয়েছে।", "success");
+    });
+
+    window.triggerPwaInstall = async function () {
+      if (deferredPwaPrompt) {
+        await deferredPwaPrompt.prompt();
+        const choice = await deferredPwaPrompt.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          deferredPwaPrompt = null;
+          updateInstallBtn();
+        }
+        return;
+      }
+      if (isIosDevice) {
+        showToast("Safari-এর Share > Add to Home Screen চাপুন।", "info");
+      }
+    };
+
+    if ("serviceWorker" in navigator && window.location.protocol !== "file:") {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    updateInstallBtn();
+  </script>
+</body>
+</html>
