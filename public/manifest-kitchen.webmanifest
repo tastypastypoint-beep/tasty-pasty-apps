@@ -4,7 +4,7 @@
   "short_name": "Kitchen KDS",
   "description": "Tasty & Pasty Point এর স্বতন্ত্র লাইভ কিচেন ডিসপ্লে (KDS) অ্যাপ।",
   "start_url": "./kitchen.html",
-  "scope": "./kitchen.html",
+  "scope": "./",
   "display": "standalone",
   "theme_color": "#059669",
   "background_color": "#ecfdf5",

@@ -4,7 +4,7 @@
   "short_name": "Tasty POS",
   "description": "Tasty & Pasty Point এর স্বতন্ত্র বাংলা POS ও বিলিং অ্যাপ।",
   "start_url": "./pos.html",
-  "scope": "./pos.html",
+  "scope": "./",
   "display": "standalone",
   "theme_color": "#d81b60",
   "background_color": "#fdf2f8",
