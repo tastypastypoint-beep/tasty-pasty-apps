@@ -1,0 +1,6 @@
+{
+  "name": "Tasty & Pasty Point - POS",
+  "description": "Tasty & Pasty Point (SR Office Puthia, Rajshahi) এর জন্য সম্পূর্ণ বাংলা POS, ইনভেন্টরি, বাকি হিসাব, QR পেমেন্ট এবং বিক্রির রিপোর্ট ম্যানেজমেন্ট অ্যাপ।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
