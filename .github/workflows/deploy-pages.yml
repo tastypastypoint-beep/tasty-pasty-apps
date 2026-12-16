@@ -208,7 +208,13 @@ jobs:
           fi
           npm install --no-save --legacy-peer-deps @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/assets sharp
           rm -f capacitor.config.json capacitor.config.ts
-          npx cap init "Tasty Pasty Kitchen" "com.tastypasty.kitchen" --web-dir www
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.tastypasty.kitchen",
+            "appName": "Tasty Pasty Kitchen",
+            "webDir": "www"
+          }
+          EOF
           rm -rf android
           npx cap add android
 
@@ -256,6 +262,12 @@ jobs:
             })
               .png()
               .toFile("assets/icon-background.png");
+
+            await sharp({
+              create: { width: 2732, height: 2732, channels: 4, background: bg }
+            })
+              .png()
+              .toFile("assets/splash.png");
 
             console.log("Generated Capacitor icon assets from:", srcFile);
           })().catch((err) => { console.error(err); process.exit(1); });
