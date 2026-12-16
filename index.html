@@ -589,7 +589,7 @@
       border: 1px solid #fecaca;
     }
   </style>
-</head>
+<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
 <body>
   <header>
     <div class="header-top">
@@ -874,18 +874,23 @@
     }
 
     async function syncFromCloud(showToastOnFail) {
-      const remote = await dbRead("kitchenOrders");
-      if (remote !== null) {
-        applyOrdersFromSync(remote, true);
-        setSyncBadge("🔥 Firebase Live");
-      } else {
-        hasHydrated = true;
-        if (!navigator.onLine) {
-          setSyncBadge("💾 লোকাল (অফলাইন)");
+      if (!FIREBASE_DB_URL) return;
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/${ROOT_PATH}/kitchenOrders.json`, { cache: "no-store" });
+        if (res.ok) {
+          const remote = await res.json();
+          applyOrdersFromSync(Array.isArray(remote) ? remote : [], true);
+          setSyncBadge("🔥 Firebase Live");
+          return;
         }
-        if (showToastOnFail) {
-          showToast("সার্ভার থেকে আপডেট পাওয়া যায়নি, লোকাল ডেটা দেখানো হচ্ছে।", "info");
-        }
+      } catch (e) {}
+
+      hasHydrated = true;
+      if (!navigator.onLine) {
+        setSyncBadge("💾 লোকাল (অফলাইন)");
+      }
+      if (showToastOnFail) {
+        showToast("সার্ভার থেকে আপডেট পাওয়া যায়নি, লোকাল ডেটা দেখানো হচ্ছে।", "info");
       }
     }
 
@@ -942,7 +947,7 @@
       renderAll();
 
       const remote = await dbRead("kitchenOrders");
-      const base = remote !== null ? mergeKitchenOrders(kitchenOrders, remote) : kitchenOrders;
+      const base = Array.isArray(remote) ? remote.filter(Boolean).map(normalizeKitchenOrder) : kitchenOrders;
       const updated = base.map((o) =>
         o.invoice === invoice
           ? {
@@ -977,7 +982,7 @@
       renderAll();
 
       const remote = await dbRead("kitchenOrders");
-      const base = remote !== null ? mergeKitchenOrders(kitchenOrders, remote) : kitchenOrders;
+      const base = Array.isArray(remote) ? remote.filter(Boolean).map(normalizeKitchenOrder) : kitchenOrders;
       const filtered = base.filter((o) => o.status !== "served");
       const ok = await dbWrite("kitchenOrders", filtered);
       kitchenOrders = filtered;
