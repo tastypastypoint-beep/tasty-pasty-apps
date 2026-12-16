@@ -15,9 +15,9 @@ export const BLOCKED_IMAGE_URLS = new Set<string>([
 export const DEFAULT_IMAGES: Record<number, string> = {
   1: "https://i.ibb.co.com/9mhsM7JP/images-1.jpg",
   13: "https://i.ibb.co.com/35jBr8pW/images-9.jpg",
-  21: "/assets/aistudio/Sanduice_7452619d.jpg",
-  22: "/assets/aistudio/Pani_1_6b5a8694.jpg",
-  23: "/assets/aistudio/Pani_2_6b13010b.jpg"
+  21: "./assets/aistudio/Sanduice_7452619d.jpg",
+  22: "./assets/aistudio/Pani_1_6b5a8694.jpg",
+  23: "./assets/aistudio/Pani_2_6b13010b.jpg"
 };
 
 export const DEFAULT_PRODUCTS: Product[] = [
@@ -79,11 +79,14 @@ export function safeJsonParse<T>(raw: string | null, fallback: T): T {
 export function sanitizeImageUrl(url: unknown): string {
   const clean = typeof url === "string" ? url.trim() : "";
   if (!clean || BLOCKED_IMAGE_URLS.has(clean)) return "";
+  if (clean.startsWith("/assets/")) {
+    return `.${clean}`;
+  }
   if (
     clean.startsWith("https://") ||
     clean.startsWith("http://") ||
     clean.startsWith("data:image/") ||
-    clean.startsWith("/assets/")
+    clean.startsWith("./assets/")
   ) {
     return clean;
   }

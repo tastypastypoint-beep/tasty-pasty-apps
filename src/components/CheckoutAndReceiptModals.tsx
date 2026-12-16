@@ -299,7 +299,7 @@ export const ReceiptSheet: React.FC<{ order: OrderRecord; forPrint?: boolean }> 
     >
       <div className="mb-2.5 border-b border-dashed border-[#9ca3af] pb-2.5 text-center">
         <img
-          src="/assets/aistudio/file_00000000fc048211afde5c12d87f0682_f4b0e456.png"
+          src="./assets/aistudio/file_00000000fc048211afde5c12d87f0682_f4b0e456.png"
           alt="Tasty & Pasty Point Logo"
           className="mx-auto mb-1.5 block h-auto w-[130px] max-w-full object-contain"
         />

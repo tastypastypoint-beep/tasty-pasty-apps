@@ -1,17 +1,17 @@
-const CACHE_NAME = "tasty-pasty-apps-v1";
+const CACHE_NAME = "tasty-pasty-apps-v2";
 const PRECACHE_URLS = [
-  "/",
-  "/pos.html",
-  "/kitchen.html",
-  "/manifest-pos.webmanifest",
-  "/manifest-pos-standalone.webmanifest",
-  "/manifest-kitchen.webmanifest",
-  "/icons/pos-192.png",
-  "/icons/pos-512.png",
-  "/icons/pos-apple-180.png",
-  "/icons/kitchen-192.png",
-  "/icons/kitchen-512.png",
-  "/icons/kitchen-apple-180.png"
+  "./",
+  "./pos.html",
+  "./kitchen.html",
+  "./manifest-pos.webmanifest",
+  "./manifest-pos-standalone.webmanifest",
+  "./manifest-kitchen.webmanifest",
+  "./icons/pos-192.png",
+  "./icons/pos-512.png",
+  "./icons/pos-apple-180.png",
+  "./icons/kitchen-192.png",
+  "./icons/kitchen-512.png",
+  "./icons/kitchen-apple-180.png"
 ];
 
 self.addEventListener("install", (event) => {
@@ -38,15 +38,13 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(request.url);
 
-  // Never cache Firebase Realtime DB or external API requests
   if (url.origin !== self.location.origin) {
     return;
   }
 
-  // Network-first for HTML pages so POS (/ or /pos.html) and Kitchen (/kitchen.html) stay distinct
   if (
     request.mode === "navigate" ||
-    url.pathname === "/" ||
+    url.pathname.endsWith("/") ||
     url.pathname.endsWith(".html")
   ) {
     event.respondWith(
@@ -63,7 +61,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Cache-first for static assets, icons, JS, CSS, images
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;

@@ -9,9 +9,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Kitchen KDS" />
-  <link rel="manifest" href="/manifest-kitchen.webmanifest" />
-  <link rel="apple-touch-icon" href="/icons/kitchen-apple-180.png" />
-  <link rel="icon" type="image/png" href="/icons/kitchen-192.png" />
+  <link rel="manifest" href="./manifest-kitchen.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/kitchen-apple-180.png" />
+  <link rel="icon" type="image/png" href="./icons/kitchen-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -1198,7 +1198,7 @@
 
     if ("serviceWorker" in navigator && window.location.protocol !== "file:") {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("/sw.js").catch(() => {});
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
       });
     }
 

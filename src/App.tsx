@@ -678,7 +678,7 @@ export default function App() {
 
   const handleCopyAppLink = async (path: string, label: string) => {
     try {
-      const fullUrl = new URL(path, window.location.origin).toString();
+      const fullUrl = new URL(path, window.location.href).toString();
       await navigator.clipboard.writeText(fullUrl);
       showToast(`${label} লিংক কপি হয়েছে!`, "success");
     } catch {

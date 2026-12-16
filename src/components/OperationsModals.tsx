@@ -420,11 +420,11 @@ export const SeparateAppsModal: React.FC<SeparateAppsModalProps> = ({
           🛒 ১. POS অ্যাপ (শুধু বিলিং ও ম্যানেজমেন্ট)
         </div>
         <div className="mb-2.5 text-xs text-[#6b7280]">
-          লিংক: <strong>/pos.html</strong>
+          লিংক: <strong>pos.html</strong>
         </div>
         <div className="flex flex-wrap gap-2">
           <a
-            href="/pos.html"
+            href="./pos.html"
             target="_blank"
             rel="noopener noreferrer"
             className="cursor-pointer rounded-lg bg-[#831843] px-3 py-1.5 text-xs font-bold text-white no-underline hover:bg-[#9d174d]"
@@ -433,13 +433,13 @@ export const SeparateAppsModal: React.FC<SeparateAppsModalProps> = ({
           </a>
           <button
             type="button"
-            onClick={() => onCopyLink("/pos.html", "POS অ্যাপ")}
+            onClick={() => onCopyLink("./pos.html", "POS অ্যাপ")}
             className="cursor-pointer rounded-lg border border-[#f472b6] bg-white px-3 py-1.5 text-xs font-bold text-[#ad1457] hover:bg-pink-50"
           >
             🔗 লিংক কপি
           </button>
           <a
-            href="/pos.html"
+            href="./pos.html"
             download="tasty-pasty-pos.html"
             className="cursor-pointer rounded-lg bg-gradient-to-br from-[#d81b60] to-[#ad1457] px-3 py-1.5 text-xs font-bold text-white no-underline"
           >
@@ -458,11 +458,11 @@ export const SeparateAppsModal: React.FC<SeparateAppsModalProps> = ({
           </span>
         </div>
         <div className="mb-2.5 text-xs text-[#047857]">
-          লিংক: <strong>/kitchen.html</strong>
+          লিংক: <strong>kitchen.html</strong>
         </div>
         <div className="flex flex-wrap gap-2">
           <a
-            href="/kitchen.html"
+            href="./kitchen.html"
             target="_blank"
             rel="noopener noreferrer"
             className="cursor-pointer rounded-lg bg-[#065f46] px-3 py-1.5 text-xs font-bold text-white no-underline hover:bg-[#047857]"
@@ -471,13 +471,13 @@ export const SeparateAppsModal: React.FC<SeparateAppsModalProps> = ({
           </a>
           <button
             type="button"
-            onClick={() => onCopyLink("/kitchen.html", "কিচেন অ্যাপ")}
+            onClick={() => onCopyLink("./kitchen.html", "কিচেন অ্যাপ")}
             className="cursor-pointer rounded-lg border border-[#34d399] bg-white px-3 py-1.5 text-xs font-bold text-[#065f46] hover:bg-emerald-50"
           >
             🔗 লিংক কপি
           </button>
           <a
-            href="/kitchen.html"
+            href="./kitchen.html"
             download="tasty-pasty-kitchen.html"
             className="cursor-pointer rounded-lg bg-gradient-to-b from-[#10b981] to-[#047857] px-3 py-1.5 text-xs font-bold text-white no-underline"
           >

@@ -9,9 +9,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Tasty POS" />
-  <link rel="manifest" href="/manifest-pos-standalone.webmanifest" />
-  <link rel="apple-touch-icon" href="/icons/pos-apple-180.png" />
-  <link rel="icon" type="image/png" href="/icons/pos-192.png" />
+  <link rel="manifest" href="./manifest-pos-standalone.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/pos-apple-180.png" />
+  <link rel="icon" type="image/png" href="./icons/pos-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -1306,7 +1306,7 @@
     const FIREBASE_DB_URL = "https://tasty-pasty-default-rtdb.asia-southeast1.firebasedatabase.app";
     const ROOT_PATH = "tastyPastyPoint";
     const DEFAULT_PIN = "1234";
-    const LOGO_URL = "/assets/aistudio/file_00000000fc048211afde5c12d87f0682_f4b0e456.png";
+    const LOGO_URL = "./assets/aistudio/file_00000000fc048211afde5c12d87f0682_f4b0e456.png";
 
     let adminPin = localStorage.getItem("pos_admin_pin") || DEFAULT_PIN;
     let pinResolver = null;
@@ -1317,9 +1317,9 @@
     const DEFAULT_IMAGES = {
       1: "https://i.ibb.co.com/9mhsM7JP/images-1.jpg",
       13: "https://i.ibb.co.com/35jBr8pW/images-9.jpg",
-      21: "/assets/aistudio/Sanduice_7452619d.jpg",
-      22: "/assets/aistudio/Pani_1_6b5a8694.jpg",
-      23: "/assets/aistudio/Pani_2_6b13010b.jpg"
+      21: "./assets/aistudio/Sanduice_7452619d.jpg",
+      22: "./assets/aistudio/Pani_1_6b5a8694.jpg",
+      23: "./assets/aistudio/Pani_2_6b13010b.jpg"
     };
 
     const defaultProducts = [
@@ -1419,11 +1419,14 @@
     function sanitizeImageUrl(url) {
       const clean = typeof url === "string" ? url.trim() : "";
       if (!clean || BLOCKED_IMAGE_URLS.has(clean)) return "";
+      if (clean.startsWith("/assets/")) {
+        return `.${clean}`;
+      }
       if (
         clean.startsWith("https://") ||
         clean.startsWith("http://") ||
         clean.startsWith("data:image/") ||
-        clean.startsWith("/assets/")
+        clean.startsWith("./assets/")
       ) {
         return clean;
       }
@@ -2683,7 +2686,7 @@
 
     if ("serviceWorker" in navigator && window.location.protocol !== "file:") {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("/sw.js").catch(() => {});
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
       });
     }
 
