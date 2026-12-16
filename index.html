@@ -869,7 +869,57 @@
       );
     }
 
-    function trySpeakVoiceText() {
+    function syncBridgeState() {
+      if (window.AndroidBridge) {
+        try {
+          if (typeof window.AndroidBridge.setSoundEnabled === "function") {
+            window.AndroidBridge.setSoundEnabled(Boolean(soundEnabled));
+          }
+          if (typeof window.AndroidBridge.syncSeenInvoices === "function") {
+            window.AndroidBridge.syncSeenInvoices(JSON.stringify(Array.from(seenPendingInvoices)));
+          }
+        } catch (e) {}
+      }
+    }
+
+    function requestWebNotificationPermission() {
+      if (typeof Notification !== "undefined" && Notification.permission === "default") {
+        try {
+          Notification.requestPermission().catch(() => {});
+        } catch (e) {}
+      }
+    }
+
+    function showOrderWebNotification(order) {
+      if (window.AndroidBridge && typeof window.AndroidBridge.isNativeBridge === "function") {
+        return;
+      }
+      if (typeof Notification === "undefined" || Notification.permission !== "granted") {
+        return;
+      }
+      const title = "নতুন কিচেন অর্ডার #" + order.invoice;
+      const body = (order.customer || "কাস্টমার") + " • " + VOICE_ALARM_TEXT;
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.ready
+          .then((reg) => {
+            if (reg && typeof reg.showNotification === "function") {
+              return reg.showNotification(title, {
+                body: body,
+                tag: "kitchen-order-" + order.invoice,
+                renotify: true,
+                requireInteraction: true
+              });
+            }
+          })
+          .catch(() => {
+            try { new Notification(title, { body: body }); } catch (e) {}
+          });
+      } else {
+        try { new Notification(title, { body: body }); } catch (e) {}
+      }
+    }
+
+    function trySpeakVoiceText(isUserGesture) {
       if (window.AndroidBridge && typeof window.AndroidBridge.speakBn === "function") {
         try {
           window.AndroidBridge.speakBn(VOICE_ALARM_TEXT);
@@ -889,7 +939,8 @@
           synth.resume();
         }
         synth.cancel();
-        speechTimer = setTimeout(() => {
+
+        const speakNow = () => {
           try {
             const utterance = new window.SpeechSynthesisUtterance(VOICE_ALARM_TEXT);
             const bnVoice = pickBengaliVoice();
@@ -902,9 +953,22 @@
             utterance.rate = 0.95;
             utterance.pitch = 1.0;
             utterance.volume = 1.0;
+            utterance.onerror = () => {
+              try {
+                const fallbackUtterance = new window.SpeechSynthesisUtterance(VOICE_ALARM_TEXT);
+                fallbackUtterance.lang = "bn-IN";
+                synth.speak(fallbackUtterance);
+              } catch (e2) {}
+            };
             synth.speak(utterance);
           } catch (innerErr) {}
-        }, 60);
+        };
+
+        if (isUserGesture) {
+          speakNow();
+        } else {
+          speechTimer = setTimeout(speakNow, 80);
+        }
         return true;
       } catch (e) {
         return false;
@@ -919,6 +983,7 @@
       }
 
       if (isUserGesture) {
+        requestWebNotificationPermission();
         await unlockAudioSystem();
       }
 
@@ -955,9 +1020,19 @@
       if (voiceFollowupTimer) {
         clearTimeout(voiceFollowupTimer);
       }
-      voiceFollowupTimer = setTimeout(() => {
-        trySpeakVoiceText();
-      }, bellPlayed ? 650 : 0);
+
+      const hasAndroidBridge = Boolean(window.AndroidBridge && typeof window.AndroidBridge.speakBn === "function");
+      if (hasAndroidBridge) {
+        voiceFollowupTimer = setTimeout(() => {
+          trySpeakVoiceText(isUserGesture);
+        }, bellPlayed ? 950 : 0);
+      } else if (isUserGesture) {
+        trySpeakVoiceText(true);
+      } else {
+        voiceFollowupTimer = setTimeout(() => {
+          trySpeakVoiceText(false);
+        }, bellPlayed ? 850 : 0);
+      }
 
       if (!bellPlayed && !isUserGesture) {
         pendingAlarmOnUnlock = true;
@@ -1026,6 +1101,7 @@
         if (newlyArrived.length > 0) {
           if (soundEnabled) speakKitchenAlarm(false);
           const latest = newlyArrived[newlyArrived.length - 1];
+          showOrderWebNotification(latest);
           showToast(`নতুন কিচেন অর্ডার #${latest.invoice} এসেছে!`, "info");
         }
       }
@@ -1033,6 +1109,7 @@
       seenPendingInvoices = new Set(
         normalized.filter((o) => o.status === "pending").map((o) => o.invoice)
       );
+      syncBridgeState();
       hasHydrated = true;
       kitchenOrders = normalized;
       saveLocalOrders(kitchenOrders);
@@ -1068,6 +1145,7 @@
     window.toggleSound = function () {
       soundEnabled = !soundEnabled;
       localStorage.setItem(STORAGE_KEY_SOUND, soundEnabled ? "1" : "0");
+      syncBridgeState();
       renderSoundButton();
       if (soundEnabled) {
         speakKitchenAlarm(true);
@@ -1305,6 +1383,7 @@
         .join("")}</div>`;
     }
 
+    syncBridgeState();
     renderAll();
     syncFromCloud(false);
 
