@@ -39,7 +39,8 @@ jobs:
 
       - name: Setup Capacitor and build Android project
         run: |
-          npm install --legacy-peer-deps --no-save @capacitor/core@^6.0.0 @capacitor/cli@^6.0.0 @capacitor/android@^6.0.0
+          npm install --legacy-peer-deps --no-save @capacitor/core@^6.0.0 @capacitor/cli@^6.0.0 @capacitor/android@^6.0.0 @capacitor/assets
+          test -f node_modules/@capacitor/android/capacitor/build.gradle
           rm -f capacitor.config.ts capacitor.config.mjs
           node --input-type=commonjs << 'EOF_CAP_CFG'
           const fs = require("fs");
@@ -78,7 +79,6 @@ jobs:
             cp -f "$LOGO_SRC" assets/icon-only.png
             cp -f "$LOGO_SRC" assets/icon-foreground.png
             cp -f "$LOGO_SRC" assets/splash.png
-            npm install --legacy-peer-deps --no-save @capacitor/assets || true
             npx @capacitor/assets generate --android --iconBackgroundColor '#0d111a' --splashBackgroundColor '#0d111a' || true
           fi
 
